@@ -1,4 +1,4 @@
-# Game Zop
+# [Game Zop](https://game-zop.vercel.app/)
 
 A game discovery project built with Next.js, TypeScript, and Tailwind CSS. Browse featured, top-rated, and most-played games, explore categories and tags, and open a game to see screenshots, previews, and related titles.
 
