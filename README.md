@@ -1,4 +1,4 @@
-# [Arcade Fieldnotes](https://game-zop.vercel.app/)
+# [Arcade Fieldnotes](https://arcade-fieldnotes.vercel.app/)
 
 An independent portfolio project about discovering fictional indie games. Browse titles by genre and tag, explore the featured carousel, or open a detail drawer from the catalog. Each game also has a standalone URL.
 
