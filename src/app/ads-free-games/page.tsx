@@ -5,7 +5,7 @@ import GameSection from "@/components/ui/game/game-section";
 import getAddFreeGames from "@/lib/services/get-add-free-games";
 
 export const metadata: Metadata = {
-  title: "Ads Free Games | Gamezop",
+  title: "Ads Free Games",
 };
 
 export default async function Page() {

@@ -1,14 +1,15 @@
-# [Game Zop](https://game-zop.vercel.app/)
+# [Arcade Fieldnotes](https://game-zop.vercel.app/)
 
-A game discovery project built with Next.js, TypeScript, and Tailwind CSS. Browse featured, top-rated, and most-played games, explore categories and tags, and open a game to see screenshots, previews, and related titles.
+An independent portfolio project about discovering fictional indie games. Browse titles by genre and tag, explore the featured carousel, or open a detail drawer from the catalog. Each game also has a standalone URL.
 
-![Game Zop game library](public/game-library.png)
+The artwork and catalog are made for this demo. Titles, ratings, and play counts are sample data. The **Play Now** buttons are preview controls and do not launch games.
 
-## How it works
+## Built with
 
-- The Next.js App Router uses parallel and intercepting routes to open game details in a drawer from the catalog while keeping a standalone page for direct links.
-- Embla Carousel powers the featured and game preview carousels.
-- The catalog reads from `src/data.json`. Images load directly from Gamezop's CDN, and video previews use YouTube.
+- Next.js App Router and TypeScript
+- Tailwind CSS for the responsive layout
+- Embla Carousel for featured art and game details
+- Parallel and intercepting routes for the game detail drawer
 
 ## Run locally
 
@@ -19,6 +20,6 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The bundled catalog works without an API key or `.env` file.
+Open [http://localhost:3000](http://localhost:3000). The catalog and images are bundled locally.
 
 Run `npm run build` to create a production build or `npm run lint` to check the source.

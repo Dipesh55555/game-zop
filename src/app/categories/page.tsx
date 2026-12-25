@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import TypesPage from "@/components/pages/types-page";
 
 export const metadata: Metadata = {
-  title: "All Categories | Gamezop",
+  title: "All Categories",
 };
 
 export default function Page() {

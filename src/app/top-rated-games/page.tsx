@@ -5,7 +5,7 @@ import CategoryBar from "@/components/layouts/category-bar";
 import getTopRatedGames from "@/lib/services/get-top-rated-games";
 
 export const metadata: Metadata = {
-  title: "Top Rated Games | Gamezop",
+  title: "Top Rated Games",
 };
 
 export default async function Page() {

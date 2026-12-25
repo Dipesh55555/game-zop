@@ -22,7 +22,7 @@ const getRandomGames = async ({ take, skip, fetchedGames }: Args = {}) => {
     return array;
   };
 
-  const shuffledGames = shuffle(games);
+  const shuffledGames = shuffle([...games]);
 
   if (take) return limitResults(shuffledGames, take, skip);
 

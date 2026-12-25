@@ -26,7 +26,7 @@ export default function GameListCard({
   return (
     <Link
       className="w-full h-full flex items-center justify-start gap-2 p-2 rounded-md hover:bg-background-focused"
-      href={`games/${game.code}`}
+      href={`/games/${encodeURIComponent(game.code)}`}
     >
       <Image
         src={game.assets.coverTiny}

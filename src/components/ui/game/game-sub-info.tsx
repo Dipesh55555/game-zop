@@ -1,17 +1,14 @@
-import Link from "next/link";
-import { Star, Youtube } from "lucide-react";
+import { Star } from "lucide-react";
 
 type Props = {
   rating: number;
   gamePlays: number;
   numberOfRatings: number;
   language: Language;
-  preview: string;
 };
 
 export default function GameSubInfo({
   rating,
-  preview,
   gamePlays,
   numberOfRatings,
   language,
@@ -34,20 +31,7 @@ export default function GameSubInfo({
         {numberOfRatings > 0 && <span>&#40;{ratingCount}&#41;</span>}
       </div>
       <div className="hidden sm:block w-[1px] h-5 rounded-full bg-foreground-muted" />
-      {gamePlays > 0 && (
-        <div className="flex items-center justify-center gap-2 sm:gap-3">
-          <span>{timesPlayed}</span>
-
-          {preview && (
-            <>
-              <div className="w-[1px] h-5 rounded-full bg-foreground-muted" />
-              <Link href={preview} className="group">
-                <Youtube className="stroke-foreground-muted group-hover:stroke-foreground" />
-              </Link>
-            </>
-          )}
-        </div>
-      )}
+      {gamePlays > 0 && <span>{timesPlayed}</span>}
     </div>
   );
 }

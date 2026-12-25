@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = decodeURIComponent(categoryId);
 
   return {
-    title: category + " | Gamezop",
+    title: category,
   };
 }
 

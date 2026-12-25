@@ -1,9 +1,6 @@
-import Image from "next/image";
-import cx from "@/lib/utils/cx";
 import RelevantGames from "./relevant-games";
 import GameInfoHeader from "./game-info-header";
 import GameInfoCarousel from "./game-info-carousel";
-import { blurDataURL } from "@/lib/constants/utils";
 import LinkLabelSectionServer from "./link-label-section-server";
 import LinkLabelSectionClient from "./link-label-section-client";
 
@@ -22,10 +19,6 @@ export default function GameInfo({ game, language = "en" }: Props) {
     description,
     numberOfRatings,
     gamePlays,
-    isPortrait,
-    assets: { brick },
-    gamePreviews,
-    url,
   } = game;
   return (
     <div className="flex flex-col gap-6">
@@ -33,30 +26,14 @@ export default function GameInfo({ game, language = "en" }: Props) {
         gamePlays={gamePlays}
         numberOfRatings={numberOfRatings}
         rating={rating}
-        preview={gamePreviews[language]}
         title={name[language]}
-        url={url}
         language={language}
       />
       <div className="flex gap-8 flex-col-reverse md:flex-row">
         <div className="flex-[3] flex">
           <GameInfoCarousel game={game} language={language} />
         </div>
-        <div
-          className={cx(
-            "flex-1 md:sticky md:top-[7.9rem] static flex flex-col gap-6 h-fit",
-            isPortrait && "flex-[2]"
-          )}
-        >
-          <Image
-            src={brick}
-            alt={name[language]}
-            height={150}
-            width={310}
-            placeholder="blur"
-            blurDataURL={blurDataURL}
-            className="object-contain rounded-md h-max w-full"
-          />
+        <div className="flex-1 md:sticky md:top-[7.9rem] flex flex-col gap-6 h-fit">
           <p className="leading-relaxed">{description[language]}</p>
 
           <LinkLabelSectionClient

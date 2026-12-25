@@ -9,8 +9,11 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Gamezop",
-  description: "Web game platform",
+  title: {
+    default: "Arcade Fieldnotes",
+    template: "%s | Arcade Fieldnotes",
+  },
+  description: "An independent portfolio demo for browsing fictional indie games.",
 };
 
 type Props = Readonly<{

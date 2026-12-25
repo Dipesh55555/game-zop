@@ -5,7 +5,7 @@ import GameSection from "@/components/ui/game/game-section";
 import CategoryBar from "@/components/layouts/category-bar";
 
 export const metadata: Metadata = {
-  title: "All Games | Gamezop",
+  title: "All Games",
 };
 
 export default async function Page() {

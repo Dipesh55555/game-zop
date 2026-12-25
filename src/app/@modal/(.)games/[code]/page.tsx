@@ -16,16 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = await getGameByCode({ code: decodeURIComponent(code) });
 
   return {
-    title: game.name[language] + " | Gamezop",
+    title: game.name[language],
     description: game.description[language],
     openGraph: {
-      images: [
-        game.assets.cover,
-        game.assets.square,
-        game.assets.thumb,
-        game.assets.wall,
-        game.assets.brick,
-      ],
+      images: [game.assets.wall],
     },
   };
 }

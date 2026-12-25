@@ -6,7 +6,7 @@ const nextConfig = {
     },
   },
   images: {
-    // Use the catalog's CDN assets directly to avoid Vercel image transformations.
+    // Catalog artwork is bundled as WebP at the sizes the UI needs.
     unoptimized: true,
   },
 };

@@ -27,18 +27,18 @@ export default function FeaturedCarouselHero({}: Props) {
               {game.description[language]}
             </span>
             <div className="flex items-center gap-4">
-              <Link href={game.url}>
-                <Button intent="featured-play">Play Now</Button>
-              </Link>
+              <Button type="button" intent="featured-play">Play Now</Button>
               <Button intent="secondary">
                 <Heart className="h-4 w-4" />
                 <span className="max-xs:hidden"> Add to favorites</span>
               </Button>
             </div>
           </div>
-          <Link href={`/games/${encodeURIComponent(game.code)}`}>
-            <div className="absolute inset-0 z-0 featured-gradient"></div>
-          </Link>
+          <Link
+            href={`/games/${encodeURIComponent(game.code)}`}
+            aria-label={`View ${game.name[language]} details`}
+            className="absolute inset-0 z-0 featured-gradient"
+          />
           <FeaturedImage
             alt={game.name[language]}
             wall={game.assets.wall}

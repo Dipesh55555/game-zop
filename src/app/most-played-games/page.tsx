@@ -5,7 +5,7 @@ import getMostPlayedGames from "@/lib/services/get-most-played-games";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Most Played Games | Gamezop",
+  title: "Most Played Games",
 };
 
 export default async function Page() {

@@ -12,27 +12,24 @@ type Props = {
 export default function GameInfoCarousel({ game, language }: Props) {
   const {
     assets: { screens },
-    isPortrait,
     name,
-    gamePreviews,
   } = game;
-
-  let slides: string[] | null = null;
-  if (gamePreviews[language]) slides = [...screens, gamePreviews[language]];
 
   return (
     <GameCarousel
-      screens={slides || screens}
-      isPortrait={isPortrait}
+      screens={screens}
+      isPortrait={false}
       alt={name[language]}
       language={language}
     >
       <GameCarousel.Carousel>
         <GameInfoCarouselHero />
       </GameCarousel.Carousel>
-      <GameCarousel.Tracker>
-        <GameInfoCarouselTracker />
-      </GameCarousel.Tracker>
+      {screens.length > 1 && (
+        <GameCarousel.Tracker>
+          <GameInfoCarouselTracker />
+        </GameCarousel.Tracker>
+      )}
     </GameCarousel>
   );
 }

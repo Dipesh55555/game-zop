@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tag = decodeURIComponent(tagId);
 
   return {
-    title: tag + " | Gamezop",
+    title: tag,
   };
 }
 
