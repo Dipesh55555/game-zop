@@ -18,9 +18,6 @@ export default async function Home() {
 
   return (
     <>
-      <p className="my-3 rounded-lg border border-border bg-background-focused px-4 py-2.5 text-sm text-foreground-muted">
-        Portfolio demo · Fictional games and sample stats. Play buttons are for preview only.
-      </p>
       <CategoryBar fetchedGames={games} />
       <FeaturedSection fetchedGames={games} />
       <HomepageListSectionUserGames fetchedGames={games} />
