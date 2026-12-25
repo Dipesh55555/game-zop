@@ -8,9 +8,11 @@ A game discovery project built with Next.js, TypeScript, and Tailwind CSS. Brows
 
 - The Next.js App Router uses parallel and intercepting routes to open game details in a drawer from the catalog while keeping a standalone page for direct links.
 - Embla Carousel powers the featured and game preview carousels.
-- The catalog reads from `src/data.json`. Some images and previews load from Gamezop and YouTube.
+- The catalog reads from `src/data.json`. Images load directly from Gamezop's CDN, and video previews use YouTube.
 
 ## Run locally
+
+Use Node.js 26 (`nvm use` if you use nvm).
 
 ```bash
 npm ci

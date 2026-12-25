@@ -6,16 +6,8 @@ const nextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "static.gamezop.com",
-      },
-      {
-        protocol: "https",
-        hostname: "youtu.be",
-      },
-    ],
+    // Use the catalog's CDN assets directly to avoid Vercel image transformations.
+    unoptimized: true,
   },
 };
 

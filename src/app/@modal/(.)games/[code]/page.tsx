@@ -6,14 +6,14 @@ import getGameByCode from "@/lib/services/get-game-by-code";
 import GameInfoSkelton from "@/components/ui/game/game-info-skelton";
 
 type Props = {
-  params: { code: string };
+  params: Promise<{ code: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const id = params.code;
+  const { code } = await params;
   const language: Language = "en";
 
-  const game = await getGameByCode({ code: decodeURIComponent(id) });
+  const game = await getGameByCode({ code: decodeURIComponent(code) });
 
   return {
     title: game.name[language] + " | Gamezop",
@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function Page({ params: { code } }: Props) {
+export default async function Page({ params }: Props) {
+  const { code } = await params;
   return (
     <GameDrawer>
       <Suspense fallback={<GameInfoSkelton />}>

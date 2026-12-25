@@ -4,7 +4,7 @@ import Link from "next/link";
 import Button from "../button";
 import { useContext } from "react";
 import { Heart } from "lucide-react";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { CarouselContext } from "./game-carousel";
 
 type Props = {};
@@ -57,44 +57,20 @@ type ImageProps = {
 };
 
 const FeaturedImage = ({ alt, wall, cover }: ImageProps) => {
-  const {
-    props: { srcSet: landscape, height: lHeight, width: lWidth },
-  } = getImageProps({
-    src: wall,
-    height: 375,
-    width: 768,
-    alt,
-  });
-
-  const {
-    props: { srcSet: portrait, width, height, ...rest },
-  } = getImageProps({
-    src: cover,
-    height: 492,
-    width: 600,
-    alt,
-  });
-
   return (
     <picture>
       <source
         media="(min-width: 640px)"
-        srcSet={landscape}
-        height={lHeight}
-        width={lWidth}
-      />
-      <source
-        media="(max-width: 640px)"
-        srcSet={portrait}
-        height={height}
-        width={width}
+        srcSet={wall}
+        height={375}
+        width={768}
       />
       <Image
-        {...rest}
-        width={700}
-        height={400}
+        src={cover}
+        width={600}
+        height={492}
         alt={alt}
-        className="h-full w-full  object-contain "
+        className="h-full w-full object-contain"
       />
     </picture>
   );

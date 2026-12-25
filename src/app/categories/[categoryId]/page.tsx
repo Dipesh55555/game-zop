@@ -4,11 +4,12 @@ import GameSection from "@/components/ui/game/game-section";
 import getGamesByTypes from "@/lib/services/get-games-by-types";
 
 type Props = {
-  params: { categoryId: string };
+  params: Promise<{ categoryId: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = decodeURIComponent(params.categoryId);
+  const { categoryId } = await params;
+  const category = decodeURIComponent(categoryId);
 
   return {
     title: category + " | Gamezop",
@@ -16,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const category = decodeURIComponent(params.categoryId);
+  const { categoryId } = await params;
+  const category = decodeURIComponent(categoryId);
 
   const games = await getGamesByTypes({ type: "categories", value: category });
 

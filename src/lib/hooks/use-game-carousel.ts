@@ -1,5 +1,5 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { EmblaPluginType, EmblaOptionsType } from "embla-carousel";
 
 type Props = {
@@ -9,14 +9,14 @@ type Props = {
   plugins?: EmblaPluginType[];
 };
 
+const getServerIndex = () => 0;
+
 export default function useGameCarousel({
   isPortrait,
   heroOptions,
   trackerOptions,
   plugins,
 }: Props) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
   const [heroRef, heroAPI] = useEmblaCarousel(heroOptions, plugins);
 
   const [trackerRef, trackerAPI] = useEmblaCarousel({
@@ -33,21 +33,21 @@ export default function useGameCarousel({
     [heroAPI, trackerAPI]
   );
 
-  const onSelect = useCallback(() => {
-    if (!heroAPI || !trackerAPI) return;
+  const subscribe = useCallback((onChange: () => void) => {
+    if (!heroAPI) return () => {};
 
-    setSelectedIndex(heroAPI.selectedScrollSnap());
-    trackerAPI.scrollTo(heroAPI.selectedScrollSnap());
-  }, [heroAPI, trackerAPI, setSelectedIndex]);
+    heroAPI.on("select", onChange).on("reInit", onChange);
+    return () => {
+      heroAPI.off("select", onChange).off("reInit", onChange);
+    };
+  }, [heroAPI]);
+
+  const getIndex = useCallback(() => heroAPI?.selectedScrollSnap() ?? 0, [heroAPI]);
+  const selectedIndex = useSyncExternalStore(subscribe, getIndex, getServerIndex);
 
   useEffect(() => {
-    if (!heroAPI) return;
-
-    onSelect();
-
-    heroAPI.on("select", onSelect);
-    heroAPI.on("reInit", onSelect);
-  }, [heroAPI, onSelect]);
+    trackerAPI?.scrollTo(selectedIndex);
+  }, [selectedIndex, trackerAPI]);
 
   return {
     selectedIndex,

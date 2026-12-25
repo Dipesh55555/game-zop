@@ -3,19 +3,20 @@ import GameCard from "@/components/ui/game/game-card";
 import GameSection from "@/components/ui/game/game-section";
 import getGamesByTypes from "@/lib/services/get-games-by-types";
 
-type Props = { params: { tagId: string } };
+type Props = { params: Promise<{ tagId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const id = params.tagId;
+  const { tagId } = await params;
 
-  const tag = decodeURIComponent(id);
+  const tag = decodeURIComponent(tagId);
 
   return {
     title: tag + " | Gamezop",
   };
 }
 
-export default async function Page({ params: { tagId } }: Props) {
+export default async function Page({ params }: Props) {
+  const { tagId } = await params;
   const tag = decodeURIComponent(tagId);
 
   const games = await getGamesByTypes({ value: tag, type: "tags" });
